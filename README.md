@@ -1,0 +1,54 @@
+# Grok Image Catcher
+
+A Chrome Manifest V3 extension that automatically captures and downloads images from [grok.com](https://grok.com) as they appear, including lazy-loaded content.
+
+## Features
+
+- Automatic image detection via DOM mutation observation
+- Handles both remote URL images and inline base64 data URI images
+- Deduplication prevents downloading the same image twice
+- Organized file output: `Downloads/grok.com/YYYY-MM-DD/filename.ext`
+- Simple toggle on/off via the extension popup
+- Supports jpg, png, gif, webp, avif, bmp, svg, and tiff formats
+
+## Installation
+
+1. Clone or download this repository
+2. Open Chrome and navigate to `chrome://extensions/`
+3. Enable **Developer Mode** (toggle in the top-right corner)
+4. Click **Load unpacked** and select the project directory
+5. The extension icon will appear in the Chrome toolbar
+
+## How It Works
+
+The extension uses a three-part architecture:
+
+| Component | Role |
+|---|---|
+| **content.js** | Injected into grok.com pages. Observes the DOM for new or changed `<img>` elements and sends download requests to the background worker. |
+| **background.js** | Service worker that receives download requests and uses the `chrome.downloads` API to save images to disk. |
+| **popup.html/js** | Provides a toggle switch UI to start/stop image capture. Only active on grok.com tabs. |
+
+## Permissions
+
+| Permission | Reason |
+|---|---|
+| `downloads` | Save captured images to the user's Downloads folder |
+| `activeTab` | Access the current tab to communicate with the content script |
+| `scripting` | Inject the content script into grok.com pages |
+| `host_permissions: grok.com` | Scoped to grok.com only |
+
+## Output Structure
+
+```
+Downloads/
+  grok.com/
+    2026-02-08/
+      a1b2c3d4-e5f6-timestamp.jpg
+      f7g8h9i0-j1k2-timestamp.png
+      ...
+```
+
+## License
+
+MIT
