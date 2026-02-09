@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Grok Image Catcher",
-  "version": "1.0.0",
-  "description": "Automatically captures and downloads images from Grok as they load, including lazy-loaded content.",
+  "version": "1.1.0",
+  "description": "Automatically captures and downloads images and videos from Grok as they load, including lazy-loaded content.",
   "permissions": [
     "downloads",
     "activeTab",
